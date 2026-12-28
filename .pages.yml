@@ -1,0 +1,595 @@
+# This file makes the edit form at https://app.pagescms.org. Do not delete it.
+media:
+- name: images
+  label: Pictures
+  input: assets/images
+  output: /assets/images
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  - gif
+  rename: safe
+  maxsize: 3MB
+- name: files
+  label: Files (CV)
+  input: assets/files
+  output: /assets/files
+  extensions:
+  - pdf
+  rename: safe
+  maxsize: 10MB
+content:
+- name: projects
+  label: Projects
+  type: collection
+  path: _projects
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    primary: title
+    fields:
+    - title
+    - category
+    - order
+    - published
+    sort:
+    - order
+    - title
+    search:
+    - title
+    - category
+    default:
+      sort: order
+      order: asc
+  create:
+    label: Add a project
+  fields:
+  - name: title
+    label: Project name
+    type: string
+    required: true
+  - name: published
+    label: Show on the website
+    type: boolean
+    default: true
+  - name: order
+    label: Place in the list
+    type: number
+    description: 0 comes first, then 1, 2, 3
+    default: 0
+  - name: category
+    label: Category
+    type: select
+    options:
+      values:
+      - Mechanical design
+      - Robotics and automation
+      - Sensors and positioning
+      - Computer vision and AI
+      - CAD and technical drafting
+    default: Mechanical design
+  - name: label
+    label: Small line above the name
+    type: string
+    description: 'Example: University project, 2024'
+  - name: summary
+    label: Short description
+    type: text
+    description: One or two sentences
+    required: true
+  - name: tools
+    label: Tools
+    type: string
+    list: true
+  - name: picture
+    label: Main picture
+    type: image
+    options:
+      media: images
+  - name: picture_description
+    label: What is in the main picture
+    type: string
+  - name: picture_style
+    label: Main picture style
+    type: select
+    options:
+      values:
+      - value: photo
+        label: Photo (fills a frame)
+      - value: cutout
+        label: Picture without background
+    default: photo
+  - name: picture_focus
+    label: Which part of the main picture to show
+    type: string
+    description: 'Optional. Example: 78% 50%'
+  - name: card_text
+    label: Text on the small card
+    type: string
+    description: Optional. If empty, the short description is used
+  - name: card_tools
+    label: Tools on the small card
+    type: string
+    description: 'Example: SolidWorks, laser cutting'
+  - name: card_picture
+    label: Other picture for the small card
+    type: image
+    description: Optional. If empty, the main picture is used
+    options:
+      media: images
+  - name: card_style
+    label: Small card picture style
+    type: select
+    options:
+      values:
+      - value: photo
+        label: Photo (fills the card)
+      - value: cutout
+        label: Picture without background
+  - name: card_focus
+    label: Which part to show on the small card
+    type: string
+    description: 'Optional. Example: 50% 40%'
+  - name: featured
+    label: Place in Featured projects
+    type: number
+    description: 0 = not featured. The three smallest numbers are shown, and the first one is the big one
+    default: 0
+  - name: feature_text
+    label: Text in Featured projects
+    type: text
+    description: Optional
+  - name: feature_tools
+    label: Tools in Featured projects
+    type: string
+  - name: slides
+    label: Changing pictures, only for the big featured project
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{index}. {description}'
+    fields:
+    - name: picture
+      label: Picture
+      type: image
+      options:
+        media: images
+    - name: description
+      label: What is in the picture
+      type: string
+    - name: style
+      label: Style
+      type: select
+      options:
+        values:
+        - value: photo
+          label: Photo
+        - value: cutout
+          label: Picture without background
+        - value: white
+          label: Drawing on white
+      default: photo
+  - name: private
+    label: Show the Confidential R&D note
+    type: boolean
+    default: false
+  - name: viewer
+    label: Moving 3D picture
+    type: select
+    description: Leave this as it is
+    options:
+      values:
+      - value: none
+        label: None
+      - value: case
+        label: 'Already made: case'
+      - value: servo
+        label: 'Already made: servo'
+  - name: paper
+    label: Paper name, shown instead of a picture
+    type: string
+  - name: sections
+    label: Page content
+    description: Add as many parts as you want. Drag them to change the order
+    type: block
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{index}. {heading}'
+    blockKey: type
+    blocks:
+    - name: text
+      label: Text
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: text
+        label: Text
+        type: text
+        description: Leave an empty line to start a new paragraph. **Two stars** make words bold
+    - name: pictures
+      label: Pictures side by side
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: text
+        label: Text
+        type: text
+        description: Leave an empty line to start a new paragraph. **Two stars** make words bold
+      - name: columns
+        label: How many in one row
+        type: select
+        options:
+          values:
+          - value: '1'
+            label: '1'
+          - value: '2'
+            label: '2'
+          - value: '3'
+            label: '3'
+          - value: wide-middle
+            label: 3, with a bigger middle one
+        default: '2'
+      - name: height
+        label: Picture height
+        type: select
+        options:
+          values:
+          - value: tall
+            label: Tall
+          - value: short
+            label: Short
+        default: tall
+      - name: pictures
+        label: Pictures
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title} {caption}'
+        fields:
+        - name: picture
+          label: Picture
+          type: image
+          options:
+            media: images
+        - name: title
+          label: Bold label
+          type: string
+          description: 'Example: CAD design, or After 3D printing'
+        - name: caption
+          label: Text under the picture
+          type: string
+        - name: description
+          label: What is in the picture
+          type: string
+          description: For people who cannot see it, and for Google
+        - name: style
+          label: Frame style
+          type: select
+          options:
+            values:
+            - value: photo
+              label: Photo (fills the frame)
+            - value: model
+              label: 3D model without background (light blue frame)
+            - value: print
+              label: 3D-printed part without background (grey frame)
+            - value: white
+              label: Screenshot or drawing on white (whole picture)
+            - value: diagram
+              label: Diagram (white becomes light blue)
+            - value: drawing
+              label: AutoCAD drawing (dark frame)
+            - value: model-full
+              label: 3D model picture (fills the frame)
+          default: photo
+        - name: space
+          label: Space around the picture
+          type: number
+          description: Optional. 0 to 40
+        - name: focus
+          label: Which part to show
+          type: string
+          description: Optional, only for photos. 50% 0% shows the top, 50% 100% shows the bottom
+    - name: picture_text
+      label: One picture with text beside it
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: text
+        label: Text
+        type: text
+        description: Leave an empty line to start a new paragraph. **Two stars** make words bold
+      - name: side
+        label: Picture is on the
+        type: select
+        options:
+          values:
+          - value: left
+            label: Left
+          - value: right
+            label: Right
+        default: left
+      - name: picture
+        label: Picture
+        type: image
+        options:
+          media: images
+      - name: description
+        label: What is in the picture
+        type: string
+        description: For people who cannot see it, and for Google
+      - name: style
+        label: Frame style
+        type: select
+        options:
+          values:
+          - value: photo
+            label: Photo (fills the frame)
+          - value: model
+            label: 3D model without background (light blue frame)
+          - value: print
+            label: 3D-printed part without background (grey frame)
+          - value: white
+            label: Screenshot or drawing on white (whole picture)
+          - value: diagram
+            label: Diagram (white becomes light blue)
+          - value: drawing
+            label: AutoCAD drawing (dark frame)
+          - value: model-full
+            label: 3D model picture (fills the frame)
+        default: photo
+      - name: space
+        label: Space around the picture
+        type: number
+        description: Optional. 0 to 40
+      - name: focus
+        label: Which part to show
+        type: string
+        description: Optional, only for photos. 50% 0% shows the top, 50% 100% shows the bottom
+    - name: steps
+      label: Steps or short points
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: text
+        label: Text
+        type: text
+        description: Leave an empty line to start a new paragraph. **Two stars** make words bold
+      - name: numbered
+        label: Show numbers
+        type: boolean
+        default: true
+      - name: items
+        label: Steps
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+    - name: numbers
+      label: Big numbers
+      fields:
+      - name: items
+        label: Numbers
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{number} {label}'
+        fields:
+        - name: number
+          label: Number
+          type: string
+        - name: label
+          label: Meaning
+          type: string
+    - name: two_texts
+      label: Two texts side by side
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: text
+        label: Text
+        type: text
+        description: Leave an empty line to start a new paragraph. **Two stars** make words bold
+      - name: heading_2
+        label: Second heading
+        type: string
+      - name: text_2
+        label: Second text
+        type: text
+    - name: formula
+      label: Text with a formula
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: text
+        label: Text
+        type: text
+        description: Leave an empty line to start a new paragraph. **Two stars** make words bold
+      - name: formula
+        label: Formula
+        type: string
+    - name: paper
+      label: Published paper or link
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: title
+        label: Paper title
+        type: string
+      - name: source
+        label: Where it was published
+        type: string
+      - name: note
+        label: Small text, for example the DOI
+        type: string
+      - name: link
+        label: Link
+        type: string
+      - name: link_text
+        label: Button text
+        type: string
+- name: home
+  label: Home page, CV and contact
+  type: file
+  path: _data/home.yml
+  format: yaml
+  operations:
+    create: false
+    delete: false
+  fields:
+  - name: name
+    label: Name
+    type: string
+  - name: role
+    label: Job title
+    type: string
+  - name: tagline
+    label: Small line above the name
+    type: string
+  - name: intro
+    label: Introduction
+    type: text
+  - name: cv
+    label: CV (PDF)
+    type: file
+    description: Upload your CV here. The Download CV button then appears by itself
+    options:
+      media: files
+  - name: hero_picture
+    label: Picture at the top
+    type: image
+    description: Shown only when the moving 3D case is not on the website
+    options:
+      media: images
+  - name: hero_description
+    label: What is in the top picture
+    type: string
+  - name: email
+    label: Email
+    type: string
+  - name: linkedin
+    label: LinkedIn link
+    type: string
+  - name: github
+    label: GitHub link
+    type: string
+  - name: about_first
+    label: About me, first text
+    type: text
+  - name: about_second
+    label: About me, second text
+    type: text
+  - name: about_band
+    label: About me, text on the dark band
+    type: text
+  - name: portrait
+    label: Your photo without background
+    type: image
+    options:
+      media: images
+  - name: portrait_description
+    label: What is in your photo
+    type: string
+  - name: degree
+    label: Degree
+    type: string
+  - name: degree_place
+    label: University and years
+    type: string
+  - name: categories
+    label: Order of the project categories
+    type: string
+    list: true
+    hidden: true
+  - name: skills
+    label: Skills and tools
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: icon
+      label: Icon
+      type: select
+      options:
+        values:
+        - value: cube
+          label: Cube
+        - value: printer
+          label: 3D printer
+        - value: chip
+          label: Chip
+        - value: code
+          label: Code
+        - value: pen
+          label: Pen
+        - value: star
+          label: Star
+      default: star
+    - name: items
+      label: Skills
+      type: string
+      list: true
+  - name: experience
+    label: Experience and education
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{dates}: {title}'
+    fields:
+    - name: dates
+      label: Dates
+      type: string
+    - name: title
+      label: Job or degree
+      type: string
+    - name: text
+      label: Text
+      type: text
+  - name: certificates
+    label: Certificates and achievements
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{year}: {title}'
+    fields:
+    - name: year
+      label: Year
+      type: string
+    - name: title
+      label: Name
+      type: string
+    - name: given_by
+      label: Given by
+      type: string
+settings:
+  content:
+    merge: true
+ 
