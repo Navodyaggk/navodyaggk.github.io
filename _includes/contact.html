@@ -1,0 +1,5 @@
+{% assign h = site.data.home %}<footer id="contact"><div class="contact"><div class="wrap"><h2>Contact</h2><ul>
+{% if h.email and h.email != '' %}<li><a href="mailto:{{ h.email }}"><span class="badge">{% include icon.html name="mail" %}</span><span><b>Email</b>{{ h.email }}</span></a></li>{% endif %}
+{% if h.linkedin and h.linkedin != '' %}<li><a href="{{ h.linkedin }}"><span class="badge">{% include icon.html name="people" %}</span><span><b>LinkedIn</b>{{ h.linkedin | remove: 'https://' | remove: 'www.' }}</span></a></li>{% endif %}
+{% if h.github and h.github != '' %}<li><a href="{{ h.github }}"><span class="badge">{% include icon.html name="github" %}</span><span><b>GitHub</b>{{ h.github | remove: 'https://' | remove: 'www.' }}</span></a></li>{% endif %}
+</ul></div></div><div class="end"><p class="wrap">{{ h.name | escape }}, {{ h.role | escape }}</p></div></footer>

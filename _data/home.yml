@@ -1,0 +1,98 @@
+name: Kavindi Navodya
+role: Mechatronics Engineer
+tagline: From concept to creation
+intro: I design mechanical systems, develop prototypes, and explore how engineering and technology can solve real-world problems.
+hero_picture: /assets/images/corn-snake-robot/the-finished-snake-robot.webp
+hero_description: The finished snake robot
+cv: ''
+email: navodyaggk9@gmail.com
+linkedin: https://linkedin.com/in/kavindinavodya
+github: https://github.com/Navodyaggk
+about_first: I'm a Mechatronics Engineering graduate with a strong interest in mechanical product design, robotics, and automation. I enjoy exploring how ideas can be transformed into practical designs and working prototypes.
+about_second: With experience in both engineering and UX design, I consider not only how a product works, but also how people interact with and use it.
+about_band: 'My approach is simple: understand the problem, analyse the possibilities, design thoughtfully, and test through hands-on development. I believe good engineering comes from careful thinking, continuous improvement, and learning through building.'
+portrait: /assets/images/home/kavindi-navodya-portrait.webp
+portrait_description: Kavindi Navodya, smiling
+degree: BSc (Hons) Mechatronics Engineering
+degree_place: Sri Lanka Technology Campus, 2020 to 2025
+categories:
+- Mechanical design
+- Robotics and automation
+- Sensors and positioning
+- Computer vision and AI
+- CAD and technical drafting
+skills:
+- title: Mechanical and product design
+  icon: cube
+  items:
+  - Fusion 360
+  - SolidWorks
+  - AutoCAD
+  - Autodesk Inventor
+  - Enclosure design
+  - FEA basics
+- title: Prototyping and fabrication
+  icon: printer
+  items:
+  - 3D printing
+  - Laser cutting
+  - Lathe work
+  - Grinding
+  - Mechanical assembly
+- title: Electronics and intelligent systems
+  icon: chip
+  items:
+  - Arduino, STM32
+  - Servo control
+  - Circuit design, Proteus
+  - LiDAR, radar, IR sensors
+  - Kalman filter
+  - RTK GPS
+- title: Programming and computer vision
+  icon: code
+  items:
+  - Python, MATLAB
+  - OpenCV, YOLO
+  - ByteTrack, Roboflow
+  - Kivy
+  - Camera calibration
+- title: Product design and UX
+  icon: pen
+  items:
+  - UX research
+  - Figma
+  - Wireframing
+  - Design systems
+  - Functional prototyping
+experience:
+- dates: May 2026 to now
+  title: Mechatronic Engineering Intern
+  text: R&D Division. I design, print, assemble and test parts and enclosures.
+- dates: Jan 2026 to Aug 2026
+  title: UI/UX Designer, TES Solutions
+  text: I studied what users need and turned it into clear screen designs.
+- dates: Aug 2023 to Feb 2024
+  title: Engineering Intern, Vega Innovations
+  text: AI and Mechanical departments. Sensor mounts, sensor fusion and computer vision.
+- dates: Feb 2020 to Jan 2025
+  title: BSc (Hons) Mechatronics Engineering
+  text: Sri Lanka Technology Campus
+certificates:
+- year: '2026'
+  title: Autodesk Fusion for Design Workshop
+  given_by: Autodesk and Redington Sri Lanka
+- year: '2025'
+  title: UI/UX Design Essentials with Figma
+  given_by: IT Guru Global
+- year: '2024'
+  title: CNC Machine Shop Practical Training
+  given_by: ACECAM Technology Center
+- year: '2023'
+  title: Python
+  given_by: Kaggle
+- year: '2022'
+  title: 5th place, Codemania v3.0 coding challenge
+  given_by: Team of three. IEEE Computer Society Student Branch Chapter, SLTC
+- year: '2021'
+  title: Certificate of Appreciation, INNOVMIND
+  given_by: Deputy Head of Program Team. IEEE IAS Chapter of SLTC

@@ -1,0 +1,13 @@
+# Settings of the website. You normally do not need to change this file.
+title: Kavindi Navodya
+description: Mechatronics Engineer. Mechanical design, robotics, sensors and computer vision projects.
+url: https://navodyaggk.github.io
+baseurl: ""
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+exclude: [README.md, HOW-TO-UPDATE.md]
